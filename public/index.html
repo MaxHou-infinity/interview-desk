@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>沟通录音诊断看板 · HR 访谈工作台 v0.36.0</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f5c4a'/%3E%3Cpath d='M7 16h2M11 11v10M15 7v18M19 12v8M23 15v2' stroke='%23f3efe6' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/app.css" />
+  <link rel="stylesheet" href="/workbench.css" />
+  <link rel="stylesheet" href="/subject-desk.css" />
+  <link rel="stylesheet" href="/studies.css" />
+  <link rel="stylesheet" href="/coverage.css" />
+  <link rel="stylesheet" href="/coach.css" />
+  <link rel="stylesheet" href="/start.css" />
+  <link rel="stylesheet" href="/lab.css" />
+  <link rel="stylesheet" href="/capacity.css" />
+  <link rel="stylesheet" href="/guide.css" />
+  <link rel="stylesheet" href="/probe.css" />
+  <link rel="stylesheet" href="/notebooks.css" />
+  <link rel="stylesheet" href="/compare.css" />
+  <link rel="stylesheet" href="/feedback.css" />
+  <link rel="stylesheet" href="/practice.css" />
+  <link rel="stylesheet" href="/measures.css" />
+  <link rel="stylesheet" href="/impact.css" />
+  <link rel="stylesheet" href="/sampling.css" />
+  <link rel="stylesheet" href="/redaction.css" />
+  <link rel="stylesheet" href="/week.css" />
+  <link rel="stylesheet" href="/insight-preview.css" />
+  <link rel="stylesheet" href="/echo.css" />
+  <link rel="stylesheet" href="/after-session.css" />
+  <link rel="stylesheet" href="/relisten.css" />
+  <link rel="stylesheet" href="/handoffs.css" />
+  <link rel="stylesheet" href="/conflicts.css" />
+  <link rel="stylesheet" href="/clarifications.css" />
+  <link rel="stylesheet" href="/assignment.css" />
+  <link rel="stylesheet" href="/hypotheses.css" />
+  <link rel="stylesheet" href="/rounds.css" />
+  <link rel="stylesheet" href="/round-guide.css" />
+  <link rel="stylesheet" href="/brief-stage.css" />
+  <link rel="stylesheet" href="/discussion.css" />
+  <link rel="stylesheet" href="/journey.css" />
+  <link rel="stylesheet" href="/journey-ask.css" />
+  <link rel="stylesheet" href="/agreement.css" />
+  <link rel="stylesheet" href="/agreements.css" />
+  <link rel="stylesheet" href="/growth.css" />
+  <link rel="stylesheet" href="/growth-cycle.css" />
+  <link rel="stylesheet" href="/search-desk.css" />
+  <link rel="stylesheet" href="/privacy-cover.css" />
+  <link rel="stylesheet" href="/roster.css" />
+  <link rel="stylesheet" href="/print-privacy.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主内容</a>
+
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="36" height="36"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M7 16h2M11 11v10M15 7v18M19 12v8M23 15v2" stroke="var(--surface)" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+        </span>
+        <div class="brand-text">
+          <strong>访谈诊断</strong>
+          <span>HR 工作空间 · <span id="appVersion">连接服务中</span></span>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav"></nav>
+
+      <div id="analysisActivity" aria-label="分析进度" hidden></div>
+      <div class="sidebar-foot">
+        <button class="agy-pill" id="agyPill" type="button" data-action="nav:settings" title="查看 agy 配置与运行状态">
+          <span class="dot"></span><span id="agyPillText">检查 agy…</span>
+        </button>
+        <div class="sidebar-tools">
+          <button class="icon-btn" type="button" data-action="theme:toggle" id="themeBtn" title="切换深浅色" aria-label="切换深浅色"></button>
+          <button class="icon-btn" type="button" data-action="shortcuts:open" title="键盘快捷键 (?)" aria-label="键盘快捷键">?</button>
+        </div>
+      </div>
+    </aside>
+
+    <button class="nav-shade" data-action="nav:toggle" aria-label="关闭导航"></button>
+    <div class="workspace">
+      <header class="topbar">
+        <button class="icon-btn mobile-only" type="button" data-action="nav:toggle" aria-label="打开导航">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+        </button>
+        <div class="page-head">
+          <h1 id="pageTitle">今日</h1>
+          <p id="pageSubtitle" class="page-sub">今天先做什么</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="search-trigger" type="button" data-action="palette:open" aria-label="全局搜索">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>查资料或找功能</span>
+            <kbd>⌘K</kbd>
+          </button>
+          <button class="btn sm cover-trigger" type="button" data-action="privacy:cover" title="遮挡画面（⌘ / Ctrl + Shift + 句号）" aria-label="遮挡画面">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 4l16 16M9 5.6C10 5.2 11 5 12 5c5 0 9 5 10 7a15 15 0 0 1-3 4M6 7c-2 1-3 3-4 5 1 2 5 7 10 7a10 10 0 0 0 4-.9M10 10a3 3 0 0 0 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+            遮挡
+          </button>
+          <button class="btn primary" type="button" data-action="import:open">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 20h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            导入文字稿
+          </button>
+        </div>
+      </header>
+
+      <main id="main" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="drawerRoot"></div>
+  <div id="toastRoot" class="toasts" aria-live="polite"></div>
+  <div id="paletteRoot"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

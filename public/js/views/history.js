@@ -1,0 +1,1 @@
+export const historyView = {title:"访谈记录", async load(){return {};}, render(){return `<section class="card pad"><h2>查看自己的访谈</h2><p>公开版从空白资料库开始。导入文字稿后，可以在访谈记录中查看历史场次。</p><a class="btn primary" href="#/sessions">查看访谈记录</a></section>`;}};

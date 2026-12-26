@@ -1,0 +1,35 @@
+.session-tabs { flex-wrap:wrap; overflow:visible; }
+.af-desk { gap:12px; }
+.af-desk [data-after-body] { display:grid; gap:16px; min-width:0; }
+.af-top,.af-desk footer,.af-bottom,.af-nudge,.af-controls,.af-meta { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.af-top { justify-content:space-between; margin:6px 0 0; }
+.af-top h2 { font-size:21px; font-weight:650; letter-spacing:.01em; }
+.af-desk p { color:var(--text-2); font-size:13px; line-height:1.8; margin:6px 0 0; max-width:58ch; }
+.af-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
+.af-grid section { border-radius:14px; padding:18px 20px; display:flex; flex-direction:column; min-width:0; overflow-wrap:anywhere; }
+.af-grid header { display:flex; gap:8px; align-items:center; margin-bottom:12px; }
+.af-grid header svg { color:var(--accent); }
+.af-grid header h3 { font-size:15px; letter-spacing:.01em; flex:1; }
+.af-grid header>span,.af-grid small,.af-meta,.af-nudge>span,.af-bottom small { color:var(--text-2); font-size:12px; }
+.af-line { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; }
+.af-line+.af-line { border-top:1px solid var(--border); }
+.af-line>div { min-width:0; }
+.af-line>div:first-child { display:grid; gap:6px; }
+.af-line>.btn { flex-shrink:0; }
+.af-line .af-subject { color:var(--text); font-weight:520; line-height:1.6; }
+.af-line .af-subject:hover { color:var(--accent); }
+.af-line .af-controls { display:grid; gap:5px; min-width:max-content; }
+.af-nudge { border-radius:10px; margin:6px 0; padding:9px 12px; background:var(--surface-2); }
+.af-more { padding:10px 0 0; border-top:1px solid var(--border); margin-top:6px; }
+.af-more summary { color:var(--text-2); font-size:13px; cursor:pointer; }
+.af-desk footer { padding-top:12px; margin-top:10px; border-top:1px solid var(--border); }
+.af-desk .af-practice { background:linear-gradient(130deg,var(--accent-soft),var(--surface) 100%); border-color:color-mix(in srgb,var(--accent) 22%,var(--border)); }
+.af-practice>strong { font-size:13px; font-weight:620; color:var(--accent-ink); }
+.af-bottom { border-top:1px solid var(--border); padding:14px 0; }
+@media(max-width:1200px) {
+  .af-grid { gap:12px; }
+  .af-grid section { padding:14px; }
+  .session-tabs .tab { padding-inline:9px; }
+  .af-grid header { flex-wrap:wrap; }
+}
+@media print { .af-desk { display:none!important; } }

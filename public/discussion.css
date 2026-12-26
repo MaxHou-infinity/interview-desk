@@ -1,0 +1,30 @@
+.discussion [hidden]{display:none!important}
+.bd-top,.bd-top>div{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--text-2)}
+.bd-top{margin-bottom:14px}
+.discussion-editor h3{margin:0;font-size:18px}
+.discussion-editor>p{color:var(--text-2);font-size:13px;line-height:1.65;margin:8px 0 19px}
+.discussion-editor small{font-size:12px;font-weight:400;color:var(--text-3)}
+.discussion-columns{gap:18px;grid-template-columns:minmax(340px,.95fr) minmax(380px,1.05fr)}
+.discussion-copy,.discussion-editor{padding:22px}
+.discussion-copy{max-height:calc(100vh - 112px);overflow-y:auto;scrollbar-gutter:stable;overscroll-behavior:contain}
+.discussion-copy h2{margin:0;line-height:1.35}
+.discussion-copy [data-paper] p{margin:7px 0 0}
+.discussion-copy [data-paper] h3{margin-top:18px;font-size:15px}
+.discussion-copy mark{background:var(--warn-soft,#ffe1a0);color:var(--warn-ink,#673807);padding:1px 2px;border-radius:4px}
+.discussion-copy .study-flex{flex-wrap:wrap;gap:8px}
+.discussion-copy .study-flex button{padding:8px 11px;font-size:13px}
+.bd-check{padding:12px 14px;border-radius:8px;background:var(--surface-2);margin-bottom:20px;color:var(--text-2);font-size:13px;line-height:1.6}
+.bd-check [data-bd-hits]:not(:empty){display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:10px 0;max-height:116px;overflow:auto}
+.bd-check .row:has(button:not([hidden])){margin-top:8px}
+.bd-check.flagged{border-left:3px solid var(--warn,#d9a037)}
+.discussion [data-bd-alert]{margin-bottom:12px}
+.discussion-copy button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media print{
+  .discussion-copy{max-height:none;overflow:visible;position:static;padding:0}
+  .discussion-editor{display:none!important}
+  body:has(.discussion:not(.printing)):not(.guide-projecting)>*{display:none!important}
+}
+.discussion .discussion-editor textarea.input{height:auto;min-height:4.4em;max-height:36vh;font-family:inherit}
+@supports(field-sizing:content){.discussion .discussion-editor textarea.input{field-sizing:content;min-height:4.4em}}
+.discussion .discussion-copy h2{overflow-wrap:anywhere}
+@media print{.discussion.printing [data-paper] section:has(p){break-inside:auto}.discussion.printing [data-paper] h3{break-after:avoid}.discussion.printing [data-paper] p{orphans:3;widows:3}}

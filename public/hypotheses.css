@@ -1,0 +1,54 @@
+.hp{display:grid;gap:14px;min-width:0}
+.hp h2,.hp h3,.hp p{margin:0}
+.hp h2{font-size:22px;overflow-wrap:anywhere}
+.hp h3{display:flex;align-items:center;gap:8px;font-size:16px}
+.hp h3 b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:13px;background:var(--accent-soft);color:var(--accent-ink)}
+.hp-pair>section+section h3 b{background:var(--info-soft);color:var(--info)}
+.hp-head,.hp-label,.hp-clips h3{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hp-head .row label,.hp-head>div:first-child{display:flex;align-items:center;gap:12px;font-size:14px}
+.hp-head>div span,.hp-clips h3 span,.hp-head [data-state]{font-size:13px;color:var(--text-2);font-weight:400}
+.hp-head [data-state]:empty{display:none}
+.hp-head>div span:first-of-type{padding:3px 10px;border-radius:6px;background:var(--surface-2)}
+.hp-head select.input{width:224px;font-size:13px}
+.hp-warning label{display:block;margin-top:6px}
+.hp fieldset{padding:0;border:0;margin:0;display:grid;grid-template-columns:minmax(0,1.28fr) minmax(365px,1fr);gap:16px;min-width:0;align-items:start}
+.hp-writing,.hp-pair{display:grid;gap:14px;min-width:0}
+.hp-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hp .card{padding:18px;display:grid;gap:14px;min-width:0}
+.hp .card[hidden],.hp [hidden]{display:none!important}
+.hp .card.hp-clips{display:block}
+.hp .hp-field,.hp-direction label{display:grid;gap:6px;font-size:13px;color:var(--text-2);min-width:0;font-weight:500}
+.hp .textarea{width:100%;font-size:14px;font-weight:400;line-height:1.65;padding:9px 11px;min-height:68px;resize:vertical}
+.hp textarea:disabled,.hp select:disabled{opacity:1;color:var(--text)}
+.hp p,.hp small,.hp-label,.hp-foot,.hp-check{font-size:13px;line-height:1.65;color:var(--text-2)}
+.hp-foot{gap:20px}
+.hp .hp-status,.hp-empty{padding:11px 12px;background:var(--surface-2);font-size:13px;color:var(--text-2);border-radius:8px;margin-bottom:11px}
+.hp .hp-empty{text-align:center;padding:30px 12px;line-height:2.1}
+.hp-clips p{margin:10px 0}
+.hp-clips{max-height:calc(100vh - 247px);min-height:270px;overflow:auto;position:sticky;top:100px;scrollbar-gutter:stable}
+.hp-excerpt{border-top:1px solid var(--border);overflow-wrap:anywhere}
+.hp-excerpt summary{display:block;cursor:pointer;padding:13px 4px}
+.hp-label{justify-content:start;font-size:12px;gap:4px 10px}
+.hp-label i{margin-left:auto;font-style:normal;color:var(--accent-ink)}
+.hp-label b{color:var(--warn);font-weight:500}
+.hp-excerpt summary .hp-label::after{content:"＋";font-size:15px}
+.hp-excerpt[open] .hp-label::after{content:"−"}
+.hp-excerpt summary:hover .hp-quote{color:var(--accent)}
+.hp-quote{font-size:14px;line-height:1.7;display:block;padding:5px 0 2px;white-space:pre-wrap}
+.hp-excerpt:not([open]) .hp-quote{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hp-open{display:grid;gap:10px;padding:0 4px 15px}
+.hp-open>a{font-size:13px}
+.hp-direction{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hp-direction select{font-size:13px;padding:7px}
+.hp-check{display:flex;align-items:center;gap:7px;background:var(--warn-soft);color:var(--warn);padding:7px 10px;border-radius:6px}
+.hp input[type=checkbox]{accent-color:var(--accent)}
+@media(max-width:1260px){
+ .hp .card{padding:13px}
+ .hp fieldset{grid-template-columns:minmax(0,1.2fr) minmax(335px,1fr);gap:12px}
+ .hp-pair{gap:10px}
+ .hp h3{font-size:15px}
+}
+@media print{
+ .hp,.hp .card{display:none!important}
+ body:has(.hp) #main::after{content:"个人研究对照不进入打印稿。"}
+}

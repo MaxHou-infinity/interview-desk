@@ -1,0 +1,39 @@
+.red-entry,.red-line {display:flex;align-items:center;justify-content:space-between;gap:9px}
+.red-entry {padding:13px 15px;border-radius:10px;background:var(--surface-2);font-size:14px}
+.red-entry .btn {flex:none}
+.redact [hidden],#impDrop[hidden],#impPasteBox[hidden] {display:none!important}
+.redact,.redact .help {font-size:13px;overflow-wrap:anywhere;line-height:1.65}
+.redact h3 {font-size:16px}
+.redact .btn {flex:none}
+.red-intro {padding:8px 13px;color:var(--text-2);background:var(--surface-2);border-left:3px solid var(--accent)}
+.red-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.red-grid>section {min-width:0}
+.red-line {margin:13px 0 8px}
+.red-line>small {color:var(--text-3);font-size:12px;margin-right:auto}
+.redact .red-text {display:block;font-size:14px;font-family:inherit;height:clamp(130px,21vh,225px);line-height:1.7;padding:10px 12px}
+.redact [data-output] {background:var(--surface-2)}
+.redact [data-placeholder] {padding:20px 24px;background:var(--surface-2);border-radius:12px;line-height:1.8;margin-top:15px}
+.redact [data-placeholder] p {margin-top:12px;color:var(--text-2)}
+.red-rule {display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 15px minmax(0,1fr) auto auto;gap:6px;margin:8px 0}
+.redact input {min-width:0}
+.redact [data-rules] {max-height:25vh;overflow-y:auto;padding-inline:3px}
+.redact [data-error],.redact [data-long-label],.redact [data-speakers] strong {color:var(--warn);font-weight:600}
+.redact [data-error] {padding:10px 0}
+.red-picks {display:flex;gap:5px;flex-wrap:wrap;max-height:104px;overflow:auto}
+.redact .red-picks button,.redact [data-alias] {max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.redact [data-hit] {margin-right:auto}
+.red-compare {padding:7px 12px;font-size:13px;border:1px solid var(--border);border-radius:8px}
+.redact mark {padding:1px 2px;background:var(--accent-soft);color:var(--accent-ink)}
+.redact [data-speakers] {max-height:72px;overflow-y:auto;color:var(--text-2)}
+.redact .red-alias {color:var(--warn);margin-bottom:5px}
+.redact [data-alias] {margin:2px 6px 0 0;vertical-align:middle}
+.redact [data-speakers]:has([data-alias]) {max-height:114px}
+.redact .red-ack {display:block;margin-top:13px;color:var(--text-2)}
+.redact input[type=checkbox] {accent-color:var(--accent)}
+@media (max-height:860px) {
+  .redact .red-text {height:16vh}
+  .red-line {margin:8px 0 6px}
+  .red-rule {margin:4px 0}
+  .redact [data-rules] {max-height:min(194px,25vh)}
+}
+@media print {body:has(.redact)>* {display:none!important}}

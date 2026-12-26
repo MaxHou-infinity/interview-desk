@@ -1,0 +1,15 @@
+.roster-decisions { padding:16px 18px; background:var(--surface-2); border-radius:var(--radius); border:1px solid var(--border-strong); margin-bottom:14px; }
+.roster-decisions p { font-size:13px; color:var(--text-2); margin:6px 0 0; }
+.roster-decisions fieldset { margin:16px 0 0; padding:0; border:0; min-width:0; }
+.roster-decisions legend { font-size:14px; font-weight:600; padding:0; overflow-wrap:anywhere; }
+.roster-decisions legend .mono { margin-right:9px; color:var(--accent); }
+.roster-decisions legend small { margin-left:8px; font-weight:400; }
+.roster-decisions small { color:var(--text-2); font-size:12px; }
+.roster-decisions fieldset>div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:10px; margin-top:8px; }
+.roster-decisions label { display:flex; gap:10px; align-items:baseline; border:1px solid var(--border-strong); border-radius:8px; padding:12px; cursor:pointer; background:var(--surface); }
+.roster-decisions label:hover,.roster-decisions label:has(:checked) { border-color:var(--accent); }
+.roster-decisions label:has(:focus-visible) { outline:2px solid var(--accent); outline-offset:2px; }
+.roster-decisions label span { display:grid; gap:4px; font-size:13px; overflow-wrap:anywhere; }
+.roster-decisions input { accent-color:var(--accent); }
+.roster-submit { position:sticky; bottom:0; padding:10px 0; background:var(--surface); border-top:1px solid var(--border); }
+#rosterPreview:empty + .roster-submit { display:none; }

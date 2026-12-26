@@ -1,0 +1,56 @@
+.topic-tools { display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin:14px 0 }
+.topic-tools>div { display:flex; align-items:center; gap:6px; padding-left:16px; border-left:1px solid var(--border) }
+.topic-tools>div:first-child { border:0; padding-left:0 }
+.topic-tools b { color:var(--text-2); font-size:12px; font-weight:550; margin-right:4px }
+.topic-tools .btn { padding-inline:10px }
+@media(max-width:1280px){
+  .topic-tools { gap:8px; }
+  .topic-tools>div { gap:4px; padding-left:9px }
+  .topic-tools b { margin-right:0 }
+  .topic-tools .btn { padding-inline:6px; font-size:12px; }
+}
+.study-intro .study-flex { flex:none; flex-wrap:wrap; justify-content:flex-end }
+@media (max-width:1150px){ .study-intro .study-flex { max-width:270px } }
+
+.agx { width:min(1200px,100%); margin-inline:auto; gap:20px }
+.agx-top { display:grid; grid-template-columns:minmax(0,1fr) minmax(380px,41%); padding:26px 30px; gap:24px; align-items:center; border-radius:16px; background:color-mix(in srgb,var(--accent-soft) 74%,var(--surface)) }
+.agx-top h2 { color:var(--accent-ink); font-size:clamp(22px,1.7vw,28px); margin:0 }
+.agx-top p { font-size:13px; color:var(--text-2); line-height:1.7; margin:6px 0 0 }
+.agx-counts,.agx-start>div,.agx-ops,.agx-foot,.agx-more,.agx-filters,.agx-filters>div { display:flex; align-items:center; gap:10px }
+.agx-counts { margin-top:15px; gap:22px; font-size:13px; color:var(--text-2) }
+.agx-counts b { font-size:22px; color:var(--accent-ink); margin-right:3px; font-variant-numeric:tabular-nums }
+.agx-start label { font-size:13px; font-weight:550; color:var(--accent-ink); display:inline-block; margin-bottom:5px }
+.agx-start .btn { flex:none; height:38px }
+.agx-start select { min-width:0; height:38px; width:100%; text-overflow:ellipsis }
+.agx-start p { min-height:23px; font-size:12px }
+.agx-grid { display:grid; grid-template-columns:165px minmax(0,1fr) 125px 174px; gap:16px; padding:15px 23px; align-items:center }
+.agx-labels { color:var(--text-2); background:var(--surface-2); font-size:12px; padding-block:11px }
+.agx-labels span:last-child { text-align:right; padding-right:12px }
+.agx-entry { border-bottom:1px solid var(--border) }
+.agx-name { min-width:0; line-height:1.7 }
+.agx-name a { display:block; color:var(--text); font-weight:600; font-size:14px }
+.agx-name a:hover { text-decoration:underline; text-underline-offset:3px }
+.agx-name small { color:var(--text-2); font-size:12px }
+.agx-when { font-size:13px; font-weight:550; font-variant-numeric:tabular-nums; color:var(--text-2) }
+.agx-attn { color:var(--warn) }
+.agx-ops { justify-content:flex-end; gap:5px }
+.agx-filters { justify-content:space-between; padding:17px 20px; flex-wrap:wrap }
+.agx-filters>div { gap:3px; flex-wrap:wrap }
+.agx-filters button { background:none; font-weight:550; color:var(--text-2); border:none; border-radius:8px; padding:7px 11px; cursor:pointer; font-size:13px }
+.agx-filters button:hover { background:var(--surface-2) }
+.agx-filters button[aria-pressed=true] { background:var(--accent-soft); color:var(--accent-ink) }
+.agx-filters input { width:min(240px,100%); height:34px; font-size:13px }
+.agx-preview:not([hidden]) { display:grid; grid-template-columns:70px minmax(0,1fr); align-items:baseline; gap:8px 15px; padding:17px 22px; margin:0 20px 18px; font-size:13px; border-radius:10px; line-height:1.75; background:var(--surface-2) }
+.agx-preview p { overflow-wrap:anywhere; white-space:pre-wrap; margin:0 }
+.agx-preview:has(button) { grid-template-columns:auto auto; justify-content:start }
+.agx-blank { padding:54px 14px; color:var(--text-2); text-align:center }
+.agx-more { min-height:42px; padding:10px 23px; justify-content:space-between; color:var(--text-2); font-size:12px }
+.agx-foot { gap:20px; flex-wrap:wrap; font-size:13px }
+.agx-foot span { margin-left:auto; color:var(--text-2); font-size:12px }
+@media (max-width:1250px){
+  .agx-filters input { width:200px }
+  .agx-grid { grid-template-columns:146px minmax(0,1fr) 114px 155px; gap:12px; padding-inline:17px }
+  .agx-counts { gap:11px }
+  .agx-top { gap:15px; padding:20px 22px }
+}
+@media print { .agx-preview,.agx-ops,.topic-tools,.agx-start { display:none!important } }

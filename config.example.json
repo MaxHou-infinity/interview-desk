@@ -1,0 +1,9 @@
+{
+  "host": "127.0.0.1",
+  "port": 8765,
+  "dataDir": "./data",
+  "deploymentLocation": "",
+  "agyPath": "",
+  "agyModel": "gemini-4-neon-high",
+  "agyConfigured": false
+}

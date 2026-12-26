@@ -1,0 +1,68 @@
+.week-plan{display:grid;gap:19px;font-variant-numeric:tabular-nums}
+.week-plan button:not(.btn){border:0;font:inherit;background:none;color:inherit;cursor:pointer}
+.week-plan button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.week-plan button:disabled{opacity:.48;cursor:default}
+.week-plan h2,.week-plan h3,.week-plan p{margin:0}
+.week-plan h2{font-size:16px}
+.wk-controls,.wk-filter,.wk-days button>span,.wk-nav,.wk-row,.wk-actions{display:flex;align-items:center;justify-content:space-between}
+.wk-controls{gap:12px}
+.wk-controls b{font-size:18px}
+.wk-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.wk-days button[data-list]{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:13px 15px;text-align:left}
+.wk-days button[data-list].current{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.wk-days button[data-list]:hover,.wk-days button[data-list][aria-pressed=true]{box-shadow:0 0 0 2px var(--accent)}
+.wk-days button>span{font-weight:600;font-size:14px;gap:4px}
+.wk-days time,.wk-days small,.wk-filter h2 span{font-size:12px;color:var(--text-2);font-weight:400}
+.wk-days b{display:block;font-size:23px;margin:9px 0}
+.wk-days .wk-bar{height:5px;background:var(--surface-3);border-radius:4px;gap:0;justify-content:start;overflow:hidden}
+.wk-bar i{height:100%}
+.week-plan .contact{background:var(--accent)}
+.week-plan .learn{background:var(--ochre)}
+.week-plan .work{background:var(--slate)}
+.wk-body{display:grid;grid-template-columns:minmax(0,1fr) clamp(244px,23%,310px);gap:18px;align-items:start}
+.wk-side{display:grid;gap:15px}
+.wk-nav{justify-content:flex-start;border-bottom:1px solid var(--border);gap:14px;flex-wrap:wrap}
+.wk-nav button[data-list]{color:var(--text-2);font-size:14px;padding:13px 2px 11px;border-bottom:3px solid transparent}
+.wk-nav button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);font-weight:650}
+.wk-nav span{font-size:12px}
+.wk-work{padding:3px 20px 14px;min-width:0}
+.wk-filter{margin:14px 0}
+.wk-filter button[data-group]{padding:4px 8px;font-size:13px;color:var(--text-2);border-radius:7px}
+.wk-filter button[aria-pressed=true],.wk-filter button:hover{background:var(--surface-2);color:var(--text)}
+.wk-filter i:not(.all){display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:6px}
+.wk-item{border-top:1px solid var(--border);padding:14px 0}
+.wk-row{display:grid;grid-template-columns:51px minmax(115px,1fr) auto;gap:12px}
+.wk-row time{font-size:14px;font-weight:550;overflow-wrap:anywhere}
+.wk-row .past{color:var(--warn)}
+.wk-row .now{color:var(--accent)}
+.wk-text{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 12px;font-size:14px}
+.wk-text span,.wk-mini small,.wk-side small,.wk-side p{display:block;color:var(--text-2);font-size:13px;line-height:1.7}
+.wk-side small{font-size:12px}
+.wk-actions{gap:3px}
+.wk-actions .btn{white-space:nowrap}
+.wk-pick[data-pick]{padding:4px 8px;color:var(--accent);font-size:12px!important;border-radius:6px;white-space:nowrap}
+.week-plan button.wk-pick[aria-pressed=true],.week-plan button.wk-pick:not(:disabled):hover{background:var(--accent-soft);color:var(--accent-ink)}
+.wk-empty{padding:45px 10px 55px;text-align:center;color:var(--text-2)}
+.wk-detail,.wk-alert{font-size:13px;margin-top:12px;padding:10px 14px;overflow-wrap:anywhere;background:var(--surface-2);border-left:3px solid var(--border-strong)}
+.wk-alert{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.wk-focus,.wk-notes{display:grid;padding:19px;gap:11px}
+.wk-focus b{font-size:14px;color:var(--accent)}
+.wk-place{border:1px dashed var(--border-strong);background:var(--surface-2);border-radius:9px;padding:20px 6px;font-size:13px;text-align:center;color:var(--text-2)}
+.wk-mini{display:grid;grid-template-columns:20px 1fr auto;align-items:center;gap:6px;border-top:1px solid var(--border);padding-top:10px;font-size:13px}
+.wk-mini>span{text-align:center;font-weight:600;color:var(--accent)}
+.wk-mini a{font-weight:600}
+.wk-mini small{font-weight:400}
+.week-source{outline:2px solid var(--accent)}
+.week-entry{margin-left:auto;white-space:nowrap}
+@media(max-width:1240px){
+ .wk-body{gap:12px}
+ .wk-actions .btn,.wk-pick[data-pick]{padding-inline:5px}
+ .wk-days button[data-list]{padding:10px}
+ .wk-nav{gap:9px}
+ .wk-work{padding-inline:12px}
+ .wk-row{gap:6px}
+ .wk-text{display:block}
+}
+@media print{
+ .wk-detail,.wk-actions,.wk-controls button,.wk-pick,.wk-focus button{display:none!important}
+}

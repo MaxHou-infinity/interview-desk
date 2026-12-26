@@ -1,0 +1,57 @@
+.jy,.jy [data-jy-private]{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:14px;overflow-wrap:anywhere}
+.jy [hidden]{display:none!important}
+.jy h2,.jy h3,.jy p,.jy blockquote{margin:0}
+.jy h2{font-size:23px}
+.jy h2 small{margin-left:10px;font-size:14px;font-weight:400;color:var(--text-2)}
+.jy h3{font-size:16px}
+.jy-id,.jy-heading,.jy-catalog,.jy-controls,.jy footer,.jy-line>div,.jy-pair header{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.jy-id,.jy-heading>span,.jy-controls span,.jy footer{font-size:13px;color:var(--text-2)}
+.jy-id>div{display:flex;gap:9px}
+.jy [data-jy-cards]:empty{display:none}
+.jy-catalog{justify-content:flex-start;max-height:145px;overflow:auto;padding:2px}
+.jy-catalog button{height:auto;min-height:32px;white-space:normal;text-align:left}
+.jy-catalog [aria-pressed=true]{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent)}
+.jy-catalog small{font-weight:400;font-size:12px}
+.jy-layout{display:grid;grid-template-columns:minmax(295px,34%) minmax(0,1fr);gap:16px;align-items:start}
+.jy-find{display:flex;flex-direction:column;position:sticky;top:84px;height:calc(100vh - 108px);min-height:430px;padding:17px 0 10px}
+.jy-find header,.jy-find footer{padding:0 16px}
+.jy-find header{padding-bottom:10px;border-bottom:1px solid var(--border)}
+.jy-find form{display:grid;gap:8px;margin-top:11px}
+.jy-find form select{width:100%;min-width:0}
+.jy-find form input{flex:1;min-width:90px}
+.jy summary{cursor:pointer}
+.jy-counts,.jy-line details,.jy-other{font-size:13px;color:var(--text-2);line-height:1.7}
+.jy-counts{margin-top:9px}
+.jy-counts p,.jy-line .jy-other{margin-top:6px}
+.jy [data-jy-results]{overflow:auto;flex:1;scrollbar-gutter:stable}
+.jy [data-jy-results][aria-busy]{opacity:.65}
+.jy-line{padding:15px 10px 15px 16px;border-bottom:1px solid var(--border);border-left:3px solid transparent;display:grid;gap:6px}
+.jy-line.picked{background:var(--accent-soft);border-left-color:var(--accent)}
+.jy-title,.jy-code,.jy-line>div,.jy-pair a{font-size:12px;color:var(--text-2)}
+.jy-title{font-weight:600}
+.jy .jy-words,.jy blockquote{white-space:pre-wrap;font-size:15px;line-height:1.75}
+.jy-other{white-space:pre-line}
+.jy a{color:var(--accent-ink)}
+.jy-find footer{padding-top:10px;border-top:1px solid var(--border)}
+.jy-empty{padding:20px;line-height:1.75;font-size:14px;color:var(--text-2)}
+.jy-compose{padding:21px;min-width:0}
+.jy-instruction{font-size:13px;color:var(--text-2);margin:6px 0 14px;line-height:1.65}
+.jy-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.jy-pair>article,.jy-placeholder{border-radius:10px;padding:15px}
+.jy-pair>article{background:var(--surface-2);display:grid;align-content:start;gap:12px;max-height:min(50vh,448px);overflow-y:auto}
+.jy-placeholder{border:1px dashed var(--border);font-size:14px;line-height:1.7;min-height:108px}
+.jy-placeholder p{color:var(--text-2);font-size:13px;margin-top:6px}
+.jy-pair header{justify-content:flex-start;gap:8px;font-size:13px;color:var(--text-2)}
+.jy-pair header b{display:grid;place-items:center;width:25px;height:25px;border-radius:7px;color:var(--accent-ink);background:var(--accent-soft)}
+.jy-pair header button{margin-left:auto}
+.jy blockquote{border-left:3px solid var(--accent);padding-left:10px}
+.jy-field{display:grid;gap:7px;font-size:14px;font-weight:600;margin-top:16px}
+.jy-field .input,.jy-field .textarea{font-size:14px;font-weight:400;width:100%;min-width:0}
+.jy-field textarea{font-family:inherit;line-height:1.7;border-radius:8px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);color:var(--text);resize:vertical}
+.jy-thinking{margin-top:16px;font-size:14px}
+.jy-thinking small{color:var(--text-2);font-weight:400;margin-left:6px;font-size:12px}
+.jy [data-jy-ask],.jy-compose footer{margin-top:19px;padding-top:17px;border-top:1px solid var(--border)}
+.jy-compose footer label{flex:1;min-width:205px;cursor:pointer;line-height:1.75}
+.jy-compose [data-jy-info]{color:var(--text-2);font-size:12px;margin-top:9px}
+@media(max-width:1190px){.jy-compose{padding:15px}.jy-pair{gap:8px}.jy-pair>article,.jy-placeholder{padding:12px}}
+@media print{body:not(.guide-projecting):has(.jy)>*{display:none!important}body:not(.guide-projecting):has(.jy)::after{content:"复访前的私人记录不加入打印。"}}

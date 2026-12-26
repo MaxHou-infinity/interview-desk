@@ -1,0 +1,31 @@
+
+body.screen-running>:not([data-guide-stage]) {display:none!important}
+body.screen-running {background:var(--surface)}
+body.screen-running [data-guide-stage] {--screen-active:1;color:var(--text);line-height:1.6;overflow-wrap:anywhere}
+[data-round-stage] {--rg-active:1}
+body.screen-running [data-guide-stage] [hidden] {display:none!important}
+.rg-screen,.rg-cover {min-height:100vh;max-width:1280px;margin:auto;display:flex;flex-direction:column;gap:26px;padding:clamp(16px,3.5vh,44px) 4vw}
+.rg-screen header {display:flex;align-items:center;justify-content:space-between;gap:1em;color:var(--accent-ink);font-size:18px}
+.rg-screen header b {display:flex;align-items:center;gap:10px}
+.rg-screen header b::before {content:"";width:11px;height:11px;border-radius:50%;background:var(--accent)}
+.rg-screen header .btn {height:39px;font-size:14px}
+.rg-screen kbd {color:var(--text-2);font-size:12px}
+.rg-copy {width:min(92%,990px);margin:auto;padding:14px 0}
+.rg-copy .rg-kind {color:var(--accent);font-size:18px;font-weight:600;margin-bottom:18px;display:flex;align-items:center;gap:13px}
+.rg-copy .rg-kind::before {content:"";width:37px;background:currentColor;height:2px}
+.rg-copy h1,.rg-cover h1 {font-weight:600;line-height:1.52;letter-spacing:.005em;font-size:clamp(31px,3.4vw,54px);white-space:pre-wrap;outline:none}
+.rg-copy h1+p,.rg-cover p {font-size:clamp(17px,1.55vw,22px);margin-top:28px;color:var(--text-2)}
+.rg-copy #rg-extra {display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:34px;padding-top:23px;border-top:1px solid var(--border);font-size:clamp(17px,1.48vw,22px)}
+.rg-copy #rg-extra p {grid-column:1/-1;font-size:15px;font-weight:600;color:var(--accent)}
+.rg-copy #rg-extra div {color:var(--accent-ink);background:var(--accent-soft);border-radius:9px;padding:14px 16px}
+.rg-screen footer,.rg-cover {text-align:center}
+.rg-screen footer p {color:var(--text-2);margin-top:15px;font-size:14px}
+.rg-actions {display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px}
+.rg-actions .btn {height:47px;border-radius:10px;min-width:128px;font-size:16px;padding-inline:21px}
+.rg-actions [aria-expanded=true] {background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.rg-cover {align-items:center;justify-content:center;gap:15px}
+.rg-cover p {margin:0 0 22px}
+@media print {
+  body.screen-running>* {display:none!important}
+  body.screen-running::before,body.screen-running::after {display:none!important;content:none!important}
+}

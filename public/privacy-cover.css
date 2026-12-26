@@ -1,0 +1,23 @@
+
+body.pc-covered {--pc-ready:1;overflow:hidden;background:var(--surface)}
+body.pc-covered>:not([data-privacy-cover]) {display:none!important}
+html body.pc-covered:has([data-privacy-cover])::before,
+html body.pc-covered:has([data-privacy-cover])::after {content:none!important;display:none!important}
+body>[data-privacy-cover] {
+  position:fixed;inset:0;z-index:1000;margin:0;max-height:none;max-width:none;
+  width:100vw;height:100vh;padding:32px;border:none;overflow:auto;
+  display:grid;place-items:center;background:var(--surface);color:var(--text)
+}
+[data-privacy-cover]::backdrop {background:var(--surface)}
+.pc-message {display:flex;flex-direction:column;align-items:center;max-width:28em;text-align:center}
+.pc-message svg {color:var(--accent-ink)}
+.pc-message h1 {font-size:30px;font-weight:640;letter-spacing:.02em;line-height:1.3;margin:24px 0 12px;outline:none}
+.pc-message p {color:var(--text-2);line-height:1.7;margin:0}
+.pc-message .btn {height:46px;margin:32px 0 16px;padding:0 26px;font-weight:600;font-size:16px}
+.pc-message p:last-child {font-size:13px}
+body>.pc-floating {display:none;position:fixed;bottom:18px;left:18px;z-index:180;box-shadow:var(--shadow-sm)}
+body:not(.pc-covered):not(.guide-projecting):has(:is(#modalRoot,#drawerRoot,#paletteRoot)>*)>.pc-floating {display:inline-flex}
+@media print {
+  html body.pc-covered>*,html body.pc-covered>[data-privacy-cover],body>.pc-floating {display:none!important}
+  [data-privacy-cover]::backdrop {background:transparent}
+}

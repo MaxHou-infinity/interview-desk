@@ -1,0 +1,25 @@
+.gc-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:13px 16px; background:var(--surface); border:1px solid var(--border); border-radius:12px }
+.gc-bar>div { display:flex; gap:9px; align-items:center }
+.gc-bar>div:first-child { color:var(--accent-ink) }
+.gc-bar b { font-size:14px }
+.gc-bar span,.gc-plan span { color:var(--text-2); margin-left:9px; font-size:13px }
+.gc-bar .btn { white-space:nowrap }
+.gc-form,.gc-log { display:grid; gap:15px }
+.gc-form label { display:grid; gap:6px; font-size:14px; font-weight:600 }
+.gc-form>button { justify-self:start }
+.gc-form select,.gc-form textarea { width:100%; padding:9px; font-size:14px; font-weight:400; font-family:inherit; background:var(--surface); color:var(--text); border:1px solid var(--border-strong); border-radius:8px }
+.gc-form textarea { resize:vertical; line-height:1.55; min-height:68px }
+.gc-form p,.gc-log p { font-size:13px; color:var(--text-2); margin:0; line-height:1.7 }
+.gc-row { display:grid; grid-template-columns:2fr 1fr; gap:15px }
+.gc-plan { padding:14px; background:var(--accent-soft); border-radius:10px }
+.gc-pair { display:grid; grid-template-columns:44px minmax(0,1fr); margin:10px 0 0; gap:6px; font-size:13px; line-height:1.7 }
+.gc-pair p { white-space:pre-wrap; overflow-wrap:anywhere; color:var(--text) }
+.gc-pair span { color:var(--text-2); margin:0 }
+.gc-buttons { display:flex; gap:10px; justify-content:flex-end }
+[data-gc-status] { color:var(--warn); font-size:13px }
+[data-gc-status]:empty { display:none }
+.gc-log details { padding:12px 0; border-top:1px solid var(--border); font-size:14px }
+.gc-log details[open] summary { margin-bottom:12px }
+.gc-log details a { margin-top:12px; display:inline-block }
+@media (max-width:1260px) { .gc-bar span { display:block; margin:2px 0 0 } }
+@media print { .gc-bar,.gc-form,.gc-log { display:none!important } }

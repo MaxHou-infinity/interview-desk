@@ -1,0 +1,37 @@
+.topbar-actions { gap: 10px }
+#paletteBackdrop { padding: clamp(22px,9vh,92px) 24px 20px; align-items: flex-start }
+.palette { width: min(740px,100%); max-height: min(695px,78vh) }
+.palette-input { border: none; padding: 17px 20px 13px }
+.palette-input input { font-size: 17px }
+.pl-filters,.pl-meta { display: flex; align-items: center; flex-wrap: wrap; padding: 0 18px; gap: 4px }
+.pl-filters button { padding: 6px 12px; border-radius: 7px; background: none; border: 0; font-size: 13px; font-weight: 550; color: var(--text-2); cursor: pointer }
+.pl-filters button:hover { background: var(--surface-2) }
+.pl-filters [aria-pressed=true] { background: var(--accent-soft); color: var(--accent-ink) }
+.pl-meta { justify-content: space-between; padding: 12px 22px; color: var(--text-2); font-size: 12px; border-bottom: 1px solid var(--border) }
+.pl-meta label { display: flex; align-items: center; gap: 5px; cursor: pointer; margin: 0; font-size: 12px }
+.pl-meta input { accent-color: var(--accent); margin: 0 }
+.palette-list { overscroll-behavior: contain; padding: 6px 12px }
+.palette-item { gap: 14px; padding: 10px 12px }
+.palette-group { font-weight: 600; color: var(--accent-ink); font-size: 12px }
+.palette-item .pi-sub { margin-top: 2px; font-size: 12px; color: var(--text-2) }
+.palette-item .pi-title { font-size: 14px; font-weight: 550 }
+.palette-item .pi-kind { padding: 2px 8px; border-radius: 6px; background: var(--surface-2); color: var(--text-2) }
+.palette-item .pl-excerpt { white-space: normal; overflow-wrap: anywhere; line-height: 1.65; margin-top: 4px }
+.palette-foot { color: var(--text-2); padding: 11px 20px }
+.palette-foot span:last-child { margin-left: auto }
+@media print { #paletteRoot { display: none !important } }
+
+.desk-intro { padding-block: 21px 27px }
+.desk-paths { display: flex; align-items: stretch; width: fit-content; gap: 23px; margin-bottom: 13px }
+.desk-paths button { border: 0; padding: 5px 0; font-size: 13px; font-weight: 550; background: none; color: #416964; cursor: pointer; border-bottom: 2px solid transparent }
+[data-theme=dark] .desk-paths button { color: var(--text-2) }
+.desk-paths button:hover,.desk-paths button[aria-selected=true] { color: var(--accent-ink); border-color: var(--accent) }
+.desk-intro p { margin: 6px 0 19px }
+.desk-intro img { max-width: 47%; right: 3% }
+@media (max-width: 1280px) {
+  .desk-intro img { max-width: 43%; right: 1% }
+  .desk-intro h2 { font-size: 25px }
+  .desk-intro p { max-width: 430px }
+  .desk-intro .row { gap: 8px }
+  .desk-intro .btn { padding-inline: 12px; font-size: 13px }
+}

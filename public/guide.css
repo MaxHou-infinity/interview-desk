@@ -1,0 +1,126 @@
+.guide [hidden],[data-guide-stage] [hidden] { display:none!important }
+.guide-tools,.guide-tools .row { flex-wrap:wrap }
+.guide .guide-save,.guide .guide-privacy { font-size:12.5px; line-height:1.65; margin:0; color:var(--text-2) }
+.guide .guide-privacy { color:var(--text-3) }
+.guide-stale .guide-save { color:var(--warn); font-weight:600 }
+.guide-stale [data-guide-keep] { margin-top:7px }
+.guide .guide-ops .icon-btn { cursor:pointer }
+.guide .guide-ops .icon-btn:disabled { cursor:default }
+.guide .guide-progress { white-space:nowrap }
+.guide-tools .btn.primary { margin-left:3px }
+.guide .guide-line .brief-q-text:focus { box-shadow:0 0 0 3px var(--accent-soft) }
+.guide .guide-line details[open] summary { color:var(--accent-ink) }
+.guide .guide-line details[open] .textarea { border-color:var(--border); background-color:var(--surface-2) }
+
+body.guide-projecting>:not([data-guide-stage]) { display:none!important }
+body.guide-projecting { background:var(--surface) }
+[data-guide-stage] { outline:none; font-size:15px; color:var(--text) }
+.guide-screen,.guide-paused { width:min(1140px,90vw); min-height:100vh; margin:auto; padding:28px 0 42px; display:flex; flex-direction:column }
+.guide-screen header { display:flex; gap:22px; align-items:center; color:var(--text-3); font-variant-numeric:tabular-nums }
+.guide-screen header b { color:var(--accent-ink); font-size:17px }
+.guide-screen header button { margin-left:auto }
+.guide-stage-body { display:grid; flex:1; place-content:center; padding:64px 2vw }
+.guide-stage-body h1 { text-align:left; max-width:19em; font-size:clamp(34px,3.6vw,60px); line-height:1.55; letter-spacing:.01em; color:var(--text); font-weight:600; white-space:pre-wrap; overflow-wrap:anywhere }
+.guide-paused { align-items:center; justify-content:center; gap:16px }
+.guide-paused h2 { font-size:28px }
+.guide-screen footer p,.guide-paused p { color:var(--text-3); text-align:center }
+.guide-screen footer p { margin-top:18px; font-size:13px }
+.guide-control,.guide-track { display:flex; align-items:center; justify-content:center; gap:18px }
+.guide-control .btn { min-width:132px; height:45px; border-radius:10px; font-size:15px }
+.guide-control [aria-pressed=true] { color:var(--accent-ink); border-color:var(--accent-soft); background:var(--accent-soft) }
+.guide-track { flex-wrap:wrap; gap:7px; margin:0 auto 28px; max-width:850px }
+.guide-track button { color:var(--text-2); font-size:14px; background:var(--surface-2); border:0; border-radius:50%; min-width:32px; height:32px; cursor:pointer }
+.guide-track button:hover,.guide-track button.done { color:var(--accent-ink); background:var(--accent-soft) }
+.guide-track button[aria-current=true] { color:var(--on-accent); background:var(--accent) }
+.guide-print-list { display:none }
+
+@media print {
+  body:not(.guide-projecting):has(.guide.guarded:not(.guide-print-approved)) > * { display:none!important }
+  body:not(.guide-projecting):has(.guide.guarded:not(.guide-print-approved))::before {
+    content:"请使用页面上的打印按钮，先核对资料是否仍可用。"; display:block
+  }
+  .guide-stale .brief-questions,.guide li:has([data-print-q]:empty):has([data-print-note]:empty) { display:none!important }
+  .guide-stale::before { content:"参考资料已变化，旧稿已暂缓打印。"; display:block }
+  body.guide-projecting { display:block!important; min-height:auto; min-width:auto; background:white!important; color:black!important }
+  [data-guide-stage] { display:block!important; min-height:auto; color:black!important }
+  [data-guide-stage]>.guide-print-list { display:block; list-style:decimal; font-size:15pt; line-height:1.7; padding-left:2em; margin:0 }
+  [data-guide-stage].guide-hold>.guide-print-list { display:none!important }
+  .guide-print-list li { padding:5mm 0; break-inside:avoid; white-space:pre-wrap; overflow-wrap:anywhere }
+}
+
+.sheet [hidden] {display:none!important}
+.sheet {width:100%;max-width:1240px;margin:auto;font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+.sh-top,.sh-end,.sh-paper>header {display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sh-top,.sheet [data-sheet-private] {margin-bottom:15px}
+.sh-end {grid-column:1/-1}
+.sh-top small,.sh-end small {margin-left:auto}
+.sh-top small,.sh-top span,.sh-end small,.sh-help {font-size:13px;color:var(--text-3)}
+.sheet [data-sheet-private] {background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--ochre);padding:13px 18px;border-radius:8px}
+.sh-layout {display:grid;grid-template-columns:clamp(266px,29%,356px) minmax(0,1fr);gap:18px;align-items:start}
+.sh-controls {padding:20px}
+.sh-controls h3 {font-size:15px}
+.sh-controls .textarea {resize:vertical;padding:8px 10px;font-size:14px;line-height:1.6}
+.sh-controls .input,.sh-controls .textarea {margin-top:5px;display:block;width:100%}
+.sh-controls label {display:block;font-size:13px;color:var(--text-2);margin-top:11px}
+.sh-settings {display:grid;grid-template-columns:minmax(98px,.9fr) minmax(128px,1.3fr);gap:10px}
+.sh-extra {border-top:1px solid var(--border);margin-top:18px;padding-top:15px}
+.sh-extra [data-sheet-options] {margin-top:8px}
+.sh-extra button {display:flex;align-items:baseline;gap:7px;border:none;color:var(--text-2);background:transparent;cursor:pointer;border-radius:7px;text-align:left;width:100%;padding:7px 4px;font-size:13px;line-height:1.55}
+.sh-extra button span {font-weight:700;color:var(--accent)}
+.sh-extra button:hover:not(:disabled) {background:var(--accent-soft);color:var(--accent-ink)}
+.sh-extra button:disabled {cursor:default;color:var(--text-3)}
+.sh-paper {padding:22px 28px;font-size:15px;line-height:1.8}
+.sh-paper>header {justify-content:space-between}
+.sh-paper>header .row {gap:6px;flex-wrap:wrap}
+.sh-paper h2 {font-size:19px}
+.sh-help {margin:6px 0 12px}
+.sh-help.sh-warn {color:var(--warn)}
+.sh-part {display:grid;grid-template-columns:65px minmax(0,1fr);gap:18px;border-top:1px solid var(--border);padding:18px 0}
+.sh-part>div>p+p {color:var(--text-2);margin-top:6px}
+.sh-label span {display:block;font-weight:650;color:var(--accent-ink)}
+.sh-label small {display:block;font-size:12.5px;color:var(--text-3)}
+.sh-practice {padding:12px 16px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink);font-size:14px}
+.sh-question {display:grid;grid-template-columns:24px minmax(0,1fr) 27px;gap:5px;align-items:start;margin-bottom:6px}
+.sh-question span {padding-top:4px;font-size:13px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.sh-question textarea {display:block;field-sizing:content;min-height:34px;resize:vertical;font:inherit;padding:2px 6px;width:100%;overflow:hidden;background:transparent;border:1px solid transparent;border-radius:6px;color:var(--text)}
+.sh-question.asked span {color:var(--accent)}
+.sh-question.asked textarea {color:var(--text-2)}
+.sh-question textarea:hover,.sh-question textarea:focus {border-color:var(--border-strong)}
+.sh-question button.btn {font-size:17px;color:var(--text-3);padding:0;min-height:33px}
+@supports(field-sizing:content) {.sh-question textarea {resize:none}}
+@supports not (field-sizing:content) {.sh-question textarea {overflow:auto;min-height:70px}}
+@media(max-width:1230px) {
+  .sh-paper,.sh-controls {padding:16px}
+  .sh-paper>header {gap:7px}
+  .sh-part {gap:12px;grid-template-columns:54px minmax(0,1fr);padding:14px 0}
+  .sh-layout {gap:12px}
+}
+[data-sheet-print] {display:none}
+@media print {
+  body:has(.sheet)>:not([data-sheet-print]) {display:none!important}
+  body:has(.sheet):not(:has([data-sheet-print]))::before {
+    content:"请使用面谈准备单内的打印按钮，核对资料后再打印。";display:block
+  }
+  body:has([data-sheet-print]) {display:block!important;min-height:auto;min-width:auto;background:white!important}
+  body>[data-sheet-print] {display:block!important;white-space:pre-wrap;overflow-wrap:anywhere;color:black;font-size:13pt;line-height:1.8}
+  body>[data-sheet-print]::first-line {font-size:18pt;font-weight:650}
+}
+
+.outline-pick {margin:18px 0 6px;padding:24px;background:var(--surface-2);border:1px solid var(--border);border-radius:12px}
+.outline-pick .row{align-items:start;gap:16px;flex-wrap:wrap}
+.outline-pick h3,.outline-pick h4{margin:0 0 6px}
+.outline-pick h4{margin-top:26px}
+.outline-pick p{font-size:13px;line-height:1.75;margin:0;color:var(--text-2)}
+.outline-list{display:grid;gap:6px;max-height:300px;overflow:auto;margin-top:12px}
+.outline-list>div{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px}
+.outline-list span{font-size:13px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.outline-list button{margin-left:auto}
+@media print{.outline-pick{display:none!important}}
+
+.guide-screen header {flex-wrap:wrap}
+.guide-pace {display:flex;gap:8px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.guide-screen .guide-pace button {margin-left:0}
+.guide-pace select.input {width:auto;font-size:13px;min-height:30px;padding-block:4px}
+.guide-pace [role=timer] {font-size:14px;color:var(--text-2);padding:6px 12px;border-radius:8px}
+.guide-pace [role=timer].wrap {color:var(--accent-ink);background:var(--accent-soft);font-weight:600}
+@media print{.guide-pace{display:none!important}}

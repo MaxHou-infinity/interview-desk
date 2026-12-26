@@ -1,0 +1,36 @@
+
+:root { --print-privacy-ready: 1 }
+
+@page { margin: 0 }
+@page approved { margin: 15mm }
+
+@media print {
+  body:has(#main .guide.guide-print-approved, #main .discussion.printing,
+           > [data-guide-paper], > [data-sheet-print]) { page: approved }
+
+  html body > :not(#app,[data-sheet-print],[data-guide-stage][data-guide-paper]),
+  html body > #app:not(:has(#main .guide.guide-print-approved, #main .discussion.printing)),
+  html body > #app > :not(.workspace),
+  html body > #app > .workspace > :not(#main),
+  html body > #app #main > :not(.discussion.printing, :has(.guide.guide-print-approved)),
+  html body > [data-guide-stage].guide-hold,
+  html body:has(:is(#modalRoot,#drawerRoot,#paletteRoot) > *, dialog[open]) > *,
+  html body.pc-covered > * {
+    display: none !important;
+  }
+
+
+  html body:not(.guide-projecting,.pc-covered):not(:has(
+    #main .guide.guide-print-approved, #main .discussion.printing, > [data-sheet-print]
+  ))::before {
+    display: block !important;
+    content: "已隐藏私人内容。如需打印提纲、面谈准备单或讨论稿，请关闭弹窗，使用页面中的打印按钮。" !important;
+    padding: 15mm;
+    color: #253e36;
+    font: 14px/1.7 system-ui,sans-serif;
+  }
+  html body::after { content: none !important }
+  @supports not selector(body:has(*)) {
+    html body > * { display: none !important }
+  }
+}

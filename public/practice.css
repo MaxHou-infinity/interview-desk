@@ -1,0 +1,58 @@
+
+.practice-launch,.pr-top,.pr-plan,.pr-scene,.practice-page footer,.pr-pane [data-lines] section>div {
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-2)
+}
+.practice-launch {margin:13px 0 16px;padding:8px 13px;background:var(--surface-2);border-left:3px solid var(--accent);justify-content:space-between}
+.practice-launch a {flex:none}
+.practice-page {max-width:1100px;margin:5px auto 44px;overflow-wrap:anywhere}
+.practice-page [hidden] {display:none!important}
+.pr-top {gap:10px 15px}
+.pr-top>a:first-child {margin-right:auto}
+.pr-top select.input {width:clamp(200px,23vw,295px)}
+.pr-intro {margin:21px 0 17px}
+.pr-intro h2 {font-size:23px;line-height:1.45;margin-bottom:5px}
+.pr-intro p,.pr-intro details,.practice-page footer p,.pr-empty p {font-size:13px;line-height:1.7;color:var(--text-2)}
+.pr-intro details {color:var(--text-3);margin-top:4px}
+.pr-intro summary {width:max-content;cursor:pointer}
+.pr-intro details p {margin:8px 0;max-width:68em}
+.pr-empty {text-align:center;padding:42px 15px;margin-top:17px}
+.pr-empty h3 {font-size:18px;margin-bottom:8px}
+.pr-choose,.pr-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.pr-choose label {display:flex;align-items:center;gap:10px;font-size:14px}
+.pr-choose label b {flex:none}
+.pr-choose label .input,.pr-pane select,.pr-top select {min-width:0;text-overflow:ellipsis}
+.pr-plan {justify-content:space-between;padding:8px 13px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink)}
+.pr-choose,.pr-plan,.pr-pair,[data-pr-notice] {margin-bottom:15px}
+.pr-field {display:block;font-size:14px;font-weight:620}
+.pr-field span {display:block;margin-bottom:6px}
+.pr-field textarea {display:block;min-height:67px;background:var(--surface);font-size:14px;font-weight:400;padding:9px 11px;line-height:1.65;field-sizing:content;max-height:270px}
+.pr-field textarea:disabled {background:var(--surface-2);opacity:1;color:var(--text-2)}
+.pr-goal {margin:12px 0 16px}
+.pr-goal label {display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:9px}
+.pr-goal label span {margin:0}
+.pr-goal textarea {min-height:42px}
+.pr-scene {margin-bottom:9px}
+.pr-scene strong {color:var(--accent-ink);font-size:15px}
+.pr-scene b {color:var(--text)}
+.pr-pane {padding:17px 19px 20px;border-top:3px solid var(--border-strong);display:flex;flex-direction:column;gap:15px}
+.pr-pane:nth-child(2) {border-top-color:var(--accent)}
+.pr-pane [data-pr-source] {flex:1}
+.pr-pane [data-lines] section {margin-top:13px;border-left:2px solid var(--border);padding:3px 12px}
+.pr-pane [data-lines] section:first-child {border-left-color:var(--accent);background:var(--surface-2);border-radius:0 7px 7px 0;padding-block:10px}
+.pr-pane [data-lines] section>div {color:var(--text-3)}
+.pr-pane [data-lines] section>div b {color:var(--text-2)}
+.pr-pane [data-lines] section>div a {margin-left:auto}
+.pr-pane blockquote {white-space:pre-wrap;font-size:15px;line-height:1.7;margin:4px 0 0;max-height:220px;overflow-y:auto}
+.pr-pane .pr-hint {font-size:13px;color:var(--text-3);text-align:center;min-height:120px;padding-top:46px}
+.pr-checking [data-pr-source] {visibility:hidden}
+.practice-page footer {margin-top:15px;justify-content:space-between}
+.practice-page [data-pr-notice] {white-space:normal}
+@media print {
+  body:has(.practice-page) > * {display:none!important}
+  body:has(.practice-page)::before {content:"此页含内部对话与私人记录，打印时已隐藏。";display:block}
+}
+.practice-page [data-pr-pending] {margin-bottom:15px}
+.practice-page [data-pr-pending] summary {cursor:pointer;color:var(--warn);font-size:14px;font-weight:600}
+.practice-page [data-pr-pending] dl {display:grid;grid-template-columns:auto 1fr;gap:6px 20px;font-size:14px;margin:12px 0}
+.practice-page [data-pr-pending] dt {color:var(--text-3)}
+.practice-page [data-pr-pending] dd {margin:0;white-space:pre-wrap}
